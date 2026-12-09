@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form validator</title>
+</head>
+
+<body>
+    <form>
+        <label>
+            Zoeken naar de toekomst
+            <input type="search" required>
+        </label>
+        <fieldset>
+            <legend>Herro 2</legend>
+            <label><input type="radio" name="toet" required>Toeter</label>
+            <label><input type="radio" name="toet" required>Toeters</label>
+            <label><input type="radio" name="toet" required>Toeteren</label>
+        </fieldset>
+        <input type="submit">
+    </form>
+    <!-- Ik heb opgezocht wat het verschil is tussen de :(in)valid en :user-(in)valid pseudo-selectors en ben gekomen op het artikel https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:user-invalid. De selectors met 'user' zorgen ervoor dat de validatie pas word gelezen nadat de gebruiker het veld heeft verlaten. Hierbij kom ik tot de conclusie dat ik voornamelijk :user-(in)valid zal gebruiken voor validatie stijling. -->
+    <script>
+        // Stap 1 - Zoek de formulier inputs en geef ze custom namen
+        const searchField = document.querySelector('input[type="search"]');
+        const radioField = document.querySelector('input[type="radio"]');
+
+        // Stap 2 - Luister naar wanneer velden invalid zijn en we veranderen in dat geval de foutmelding
+        searchField.addEventListener('invalid', function() {
+            searchField.setCustomValidity('HERRO');
+        });
+        // Stap 3 - Standaard setCustomValidity zorgt ervoor dat het veld altijd invalid is, dit is de remedy hiervoor om het te resetten
+        searchField.addEventListener('input', function() {
+            searchField.setCustomValidity('');
+        });
+
+        radioField.addEventListener('invalid', function() {
+            radioField.setCustomValidity('FAAHH');
+        });
+        radioField.addEventListener('input', function() {
+            radioField.setCustomValidity('');
+        });
+    </script>
+</body>
+
+</html>
