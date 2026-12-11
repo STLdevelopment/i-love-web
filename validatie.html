@@ -12,6 +12,7 @@
         <label>
             Zoeken naar de toekomst
             <input type="search" required>
+            <span></span>
         </label>
         <fieldset>
             <legend>Herro 2</legend>
@@ -25,24 +26,41 @@
     <script>
         // Stap 1 - Zoek de formulier inputs en geef ze custom namen
         const searchField = document.querySelector('input[type="search"]');
-        const radioField = document.querySelector('input[type="radio"]');
+        const radioFields = document.querySelectorAll('input[type="radio"]');
 
         // Stap 2 - Luister naar wanneer velden invalid zijn en we veranderen in dat geval de foutmelding
-        searchField.addEventListener('invalid', function() {
+        searchField.addEventListener('invalid', function () {
             searchField.setCustomValidity('HERRO');
         });
         // Stap 3 - Standaard setCustomValidity zorgt ervoor dat het veld altijd invalid is, dit is de remedy hiervoor om het te resetten
-        searchField.addEventListener('input', function() {
+        searchField.addEventListener('input', function () {
             searchField.setCustomValidity('');
         });
-
-        radioField.addEventListener('invalid', function() {
-            radioField.setCustomValidity('FAAHH');
-        });
-        radioField.addEventListener('input', function() {
-            radioField.setCustomValidity('');
+        radioFields.forEach(function (radioField) {
+            radioField.addEventListener('invalid', function () {
+                this.setCustomValidity('FAAHH');
+            });
+            radioField.addEventListener('input', function () {
+                this.setCustomValidity('');
+            });
         });
     </script>
+    <style>
+        @scope {
+            input:user-invalid {
+                border: 2px solid red;
+            }
+
+            input:user-valid {
+                border: 2px solid green;
+            }
+
+            input:user-valid+span::before {
+                content: "✓" / "Heel goed gedaan";
+                color: green;
+            }
+        }
+    </style>
 </body>
 
 </html>
